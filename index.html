@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>David Windham - Funeral Plan Consultant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --teal: #125b6c;
+      --orange: #e87722;
+      --dark-text: #1a1a1a;
+      --light-bg: #f4f7f8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--light-bg);
+      color: var(--dark-text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      overflow: hidden;
+      border-radius: 20px;
+      margin-top: 20px;
+      margin-bottom: 20px;
+    }
+
+    .header {
+      position: relative;
+      padding: 40px 30px;
+      text-align: center;
+      background: linear-gradient(to right, #fdfbfb 0%, #ebedee 100%);
+    }
+
+    .header h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--teal);
+      line-height: 1;
+      letter-spacing: -1px;
+    }
+
+    .header h2 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: var(--orange);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--teal);
+      font-style: italic;
+      margin-bottom: 15px;
+    }
+
+    .header .tagline {
+      font-size: 1.1rem;
+      color: #444;
+      max-width: 400px;
+      margin: 0 auto;
+      border-bottom: 2px solid var(--orange);
+      padding-bottom: 15px;
+    }
+
+    .main-content {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 30px;
+      padding: 0 30px 40px 30px;
+    }
+
+    @media (min-width: 768px) {
+      .main-content {
+        grid-template-columns: 1.2fr 0.8fr;
+      }
+    }
+
+    .features-title {
+      background-color: var(--teal);
+      color: white;
+      padding: 10px 15px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      border-radius: 5px;
+      margin-bottom: 20px;
+    }
+
+    .features-list {
+      list-style: none;
+    }
+
+    .features-list li {
+      display: flex;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #eee;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .features-list li::before {
+      content: "✓";
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--teal);
+      color: white;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      margin-right: 15px;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .logo-box {
+      background: #fff;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      border: 1px solid #eee;
+      text-align: center;
+    }
+    
+    .logo-box img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .pricing-card {
+      text-align: center;
+      border: 4px solid var(--orange);
+      border-radius: 50%;
+      width: 260px;
+      height: 260px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      margin: 0 auto;
+      padding: 20px;
+      background: white;
+    }
+
+    .pricing-card p {
+      font-weight: 600;
+      color: var(--teal);
+      font-size: 1rem;
+      text-transform: uppercase;
+    }
+
+    .pricing-card .price {
+      font-size: 5rem;
+      font-weight: 800;
+      color: var(--orange);
+      line-height: 1;
+    }
+
+    .pricing-card .month {
+      font-weight: 800;
+      color: var(--teal);
+      font-size: 1.2rem;
+      margin-bottom: 5px;
+    }
+
+    .pricing-card .details {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--teal);
+      text-transform: uppercase;
+    }
+
+    .pricing-card .fine-print {
+      font-size: 0.65rem;
+      color: #666;
+      margin-top: 8px;
+      font-style: italic;
+    }
+
+    .contact-section {
+      text-align: center;
+      background: #f9f9f9;
+      padding: 20px;
+      border-radius: 15px;
+    }
+
+    .contact-section h4 {
+      color: var(--teal);
+      font-size: 1.2rem;
+      margin-bottom: 5px;
+    }
+
+    .contact-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--dark-text);
+      font-style: italic;
+      margin-bottom: 5px;
+    }
+
+    .contact-title {
+      font-size: 0.9rem;
+      color: #555;
+      margin-bottom: 15px;
+    }
+
+    .contact-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--teal);
+      color: white;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .contact-btn:hover {
+      background-color: #0e4653;
+    }
+
+    .contact-btn svg {
+      width: 20px;
+      height: 20px;
+      margin-right: 10px;
+      fill: currentColor;
+    }
+
+    .flyer-section {
+      text-align: center;
+      padding: 0 30px 40px 30px;
+    }
+    
+    .flyer-section img {
+      max-width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      border: 1px solid #eee;
+    }
+
+    .details-section {
+      padding: 0 30px 40px 30px;
+    }
+
+    details {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 15px 20px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    }
+
+    summary {
+      font-weight: 600;
+      color: var(--teal);
+      cursor: pointer;
+      font-size: 1.1rem;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "+";
+      font-size: 1.5rem;
+      color: var(--orange);
+      font-weight: 400;
+    }
+
+    details[open] summary::after {
+      content: "−";
+    }
+
+    .details-content {
+      margin-top: 15px;
+      font-size: 0.95rem;
+      color: #4b5563;
+      border-top: 1px solid #eee;
+      padding-top: 15px;
+    }
+
+    .details-content h5 {
+      color: var(--teal);
+      margin-top: 15px;
+      margin-bottom: 5px;
+      font-size: 1rem;
+    }
+
+    .details-content ul {
+      padding-left: 20px;
+      margin-bottom: 15px;
+    }
+
+    .details-content li {
+      margin-bottom: 5px;
+    }
+
+    .footer {
+      background-color: var(--teal);
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+    }
+
+    .footer p {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-style: italic;
+      margin-bottom: 5px;
+    }
+
+    .footer span {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header class="header">
+      <h1>FUNERAL</h1>
+      <h2>PLAN</h2>
+      <h3>&raquo; Consultant</h3>
+      <p class="tagline">Peace of mind today,<br>relief for your loved ones tomorrow.</p>
+    </header>
+
+    <div class="main-content">
+      
+      <div class="features">
+        <div class="features-title">PLAN COVERS STANDARD SERVICES</div>
+        <ul class="features-list">
+          <li>Ages 0-80</li>
+          <li>Death Certificate</li>
+          <li>No Medical Exams</li>
+          <li>Preparation of Deceased</li>
+          <li>Standard Funeral or Cremation Service</li>
+          <li>Transfer of the Deceased to Local Funeral Home</li>
+          <li>Casket or Urn</li>
+          <li>Economy Round Trip Plane Ticket for Plan Holder</li>
+          <li>Transfer Deceased to their Country of Origin</li>
+        </ul>
+      </div>
+
+      <div class="sidebar">
+        
+        <div class="logo-box">
+          <img src="1791502123805.jpg" alt="Promise Keeper Insurance LLC">
+        </div>
+
+        <div class="pricing-card">
+          <p>As low as</p>
+          <div class="price">$75</div>
+          <div class="month">A MONTH</div>
+          <div class="details">Related or Non Related<br>Cover up to 7 individuals</div>
+          <div class="fine-print">Flexible payment options available</div>
+        </div>
+
+        <div class="contact-section">
+          <h4>CALL FOR MORE INFO</h4>
+          <div class="contact-name">David Windham</div>
+          <div class="contact-title">Independent Consultant</div>
+
+          <a href="mailto:PromiseKeeperInsuranceLLC@gmail.com" class="contact-btn">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            Email David
+          </a>
+
+          <a href="tel:8436873368" class="contact-btn">
+            <svg viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.03 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
+            843-687-3368
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="details-section">
+      
+      <details>
+        <summary>Full Plan Benefits</summary>
+        <div class="details-content">
+          <ul>
+            <li>Include up to 7 non-blood-related individuals in the US, Latin America, Haiti, and Jamaica.</li>
+            <li>Assistance organizing traditional funeral services.</li>
+            <li>Include member's parents/partner up to 80 (max two).</li>
+            <li>Transportation within the US, DC, PR, and repatriation to home country.</li>
+            <li>Round-trip airfare for the plan holder to attend the service.</li>
+            <li>24/7 Assistance Line and continuous support during the service.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>What is Included (National Option)</summary>
+        <div class="details-content">
+          <h5>Immediate Services:</h5>
+          <ul>
+            <li>Transportation of the deceased to the local funeral provider</li>
+            <li>Dignified body preparation</li>
+            <li>Visitation or wake at a funeral home</li>
+            <li>Casket included</li>
+            <li>Funeral Director's professional fees</li>
+            <li>Guestbook and memorial cards</li>
+            <li>Death certificate</li>
+          </ul>
+          <h5>Choose One:</h5>
+          <p><strong>Cremation Option:</strong> Cremation & Urn</p>
+          <p><strong>Burial Option:</strong> Basic casket & Hearse to cemetery</p>
+          <p style="margin-top: 10px; font-size: 0.85rem; color: #d97706;"><em>*Note: Cemetery costs are not covered in the US, DC, or PR.</em></p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Waiting Periods & Exclusions</summary>
+        <div class="details-content">
+          <h5>Waiting Periods:</h5>
+          <ul>
+            <li><strong>Accident, violence, or suicide:</strong> Coverage begins 3 business days after first payment.</li>
+            <li><strong>Natural causes:</strong> 180 calendar days from first payment.</li>
+          </ul>
+          <h5>Exclusions (Pre-existing conditions at enrollment):</h5>
+          <ul>
+            <li>Terminal illness</li>
+            <li>Undergoing dialysis</li>
+            <li>Cancer</li>
+            <li>Brain tumor</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>Payment Options & State Pricing</summary>
+        <div class="details-content">
+          <h5>Payment Flexibility:</h5>
+          <p>You can choose to pay <strong>Monthly</strong>, <strong>Semi-Annually</strong> (twice a year), or <strong>Annually</strong>.</p>
+          
+          <h5 style="margin-top: 15px;">Family Plan Rates (Total Annual Cost):</h5>
+          <ul>
+            <li><strong>$900/year:</strong> Florida, North Carolina, <strong>South Carolina</strong>, New York, California, Puerto Rico.</li>
+            <li><strong>$1,020/year:</strong> All other states.</li>
+          </ul>
+          
+          <h5>Silver Plan Rates (Ages 66-75):</h5>
+          <ul>
+            <li><strong>$600/year (Individual) / $900/year (2 people):</strong> FL, NC, <strong>SC</strong>, NY, CA, PR.</li>
+            <li><strong>$720/year (Individual):</strong> All other states.</li>
+          </ul>
+          
+          <p style="margin-top: 10px; font-size: 0.85rem; color: #d97706;"><em>*All plans include a one-time enrollment fee of $30. Not available in Michigan or North Dakota.</em></p>
+        </div>
+      </details>
+
+    </div>
+
+    <div class="flyer-section">
+      <img src="1792706242700.jpg" alt="Funeral Plan Flyer Details">
+    </div>
+
+    <footer class="footer">
+      <p>Plan today. Protect tomorrow.</p>
+      <span>Because your family deserves peace of mind.</span>
+    </footer>
+  </div>
+
+</body>
+</html>
